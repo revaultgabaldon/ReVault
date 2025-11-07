@@ -1,0 +1,11 @@
+[31-Oct-2025 17:45:50 Europe/Berlin] Completed Documents SQL: (SELECT t.*, 'faculty_documents' AS source_table FROM `faculty_documents` t WHERE t.is_archived = 0 AND t.status = 1) UNION ALL (SELECT t.*, 'student_document' AS source_table FROM `student_document` t WHERE t.is_archived = 0 AND t.status = 1) UNION ALL (SELECT t.*, 'collab_documents' AS source_table FROM `collab_documents` t WHERE t.is_archived = 0 AND t.status = 1) ORDER BY accepted_date DESC
+[31-Oct-2025 17:45:50 Europe/Berlin] Completed Documents Params: []
+[31-Oct-2025 17:45:56 Europe/Berlin] Completed Documents SQL: (SELECT t.*, 'faculty_documents' AS source_table FROM `faculty_documents` t WHERE t.is_archived = 0 AND t.status = 1) UNION ALL (SELECT t.*, 'student_document' AS source_table FROM `student_document` t WHERE t.is_archived = 0 AND t.status = 1) UNION ALL (SELECT t.*, 'collab_documents' AS source_table FROM `collab_documents` t WHERE t.is_archived = 0 AND t.status = 1) ORDER BY accepted_date DESC
+[31-Oct-2025 17:45:56 Europe/Berlin] Completed Documents Params: []
+[31-Oct-2025 17:46:08 Europe/Berlin] Completed Documents SQL: (SELECT t.*, 'faculty_documents' AS source_table FROM `faculty_documents` t WHERE t.is_archived = 0 AND t.status = 1) UNION ALL (SELECT t.*, 'student_document' AS source_table FROM `student_document` t WHERE t.is_archived = 0 AND t.status = 1) UNION ALL (SELECT t.*, 'collab_documents' AS source_table FROM `collab_documents` t WHERE t.is_archived = 0 AND t.status = 1) ORDER BY accepted_date DESC
+[31-Oct-2025 17:46:08 Europe/Berlin] Completed Documents Params: []
+[31-Oct-2025 17:48:13 Europe/Berlin] Database connection successful to revault_3.0.
+[31-Oct-2025 17:48:13 Europe/Berlin] Completed Documents SQL: (SELECT t.*, 'faculty_documents' AS source_table FROM `faculty_documents` t WHERE t.is_archived = 0 AND t.status = 1) UNION ALL (SELECT t.*, 'student_document' AS source_table FROM `student_document` t WHERE t.is_archived = 0 AND t.status = 1) UNION ALL (SELECT t.*, 'collab_documents' AS source_table FROM `collab_documents` t WHERE t.is_archived = 0 AND t.status = 1) ORDER BY accepted_date DESC
+[31-Oct-2025 17:48:13 Europe/Berlin] Completed Documents Params: []
+[31-Oct-2025 17:48:34 Europe/Berlin] Database connection successful to revault_3.0.
+[31-Oct-2025 17:48:42 Europe/Berlin] Database connection successful to revault_3.0.

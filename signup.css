@@ -1,0 +1,546 @@
+:root {
+    --blue: #004080; /* Deep Navy Blue - Primary */
+    --dark-blue: #003060; /* Even darker for hover/active states */
+    --light-blue: #e0f2ff; /* Very light blue for backgrounds/accents */
+    --grey: #f8f9fa; /* Light grey background */
+    --dark-grey: #6c757d; /* Medium grey for secondary text */
+    --text-color: #343a40; /* Dark text for readability */
+    --light-text-color: #adb5bd; /* Lighter text for subtle elements */
+    --white: #ffffff;
+    --border-color: #dee2e6; /* Light border for elements */
+    --shadow-color: rgba(0,0,0,0.08); /* Subtle shadow */
+    --status-proposed: #ffc107; /* Yellow */
+
+    /* Font Family */
+    --font-family-primary: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --font-family-secondary: 'Montserrat', sans-serif; /* For specific titles like u-name */
+}
+
+/* General Body and Container Styling */
+body {
+    font-family: var(--font-family-primary);
+    background-color: var(--grey);
+    margin: 0;
+    padding-top: 60px; /* Account for fixed header */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    color: var(--text-color);
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.header { /* Changed from .site-header to .header for consistency */
+    background-color: var(--blue);
+    color: var(--white);
+    padding: 10px 25px;
+    display: flex;
+    align-items: center;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    height: 60px;
+    z-index: 1001;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    border-bottom: 2px solid var(--status-proposed);
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+}
+
+.logo-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: var(--white);
+}
+
+.logo {
+    height: 50px;
+    margin-right: 15px;
+}
+
+.u-name { /* Changed from .site-title to .u-name for consistency */
+    font-family: var(--font-family-secondary);
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0;
+    color: var(--white);
+}
+
+.signup-section {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    /* Removed align-items: center to allow content to flow naturally and enable scrolling */
+    padding: 40px 20px;
+    background-color: var(--grey);
+    min-height: calc(100vh - 60px); /* Ensure it takes up remaining viewport height below header */
+    -webkit-overflow-scrolling: touch; /* Enable smooth scrolling on iOS */
+}
+
+.signup-container {
+    background-color: var(--white);
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px var(--shadow-color);
+    width: 100%;
+    max-width: 700px;
+    box-sizing: border-box;
+    text-align: center;
+    border: 1px solid var(--border-color);
+}
+
+.signup-container h2 {
+    color: var(--blue);
+    margin-bottom: 10px;
+    font-size: 2.2em;
+    font-weight: 700;
+}
+
+.signup-container p {
+    color: var(--dark-grey);
+    margin-bottom: 30px;
+    font-size: 1.1em;
+}
+
+/* Form Group Styling */
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+/* Modal Styles */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 1002; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    overflow: auto; /* Enable scroll if needed */
+    background-color: rgba(0,0,0,0.6); /* Black w/ opacity */
+    padding-top: 60px;
+}
+
+.modal-content {
+    background-color: var(--white);
+    margin: 5% auto; /* 5% from the top and centered */
+    padding: 30px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    width: 80%; /* Could be more or less, depending on screen size */
+    max-width: 800px;
+    box-shadow: 0 8px 20px var(--shadow-color);
+    position: relative;
+    text-align: left;
+}
+
+.modal-content h3 {
+    color: var(--blue);
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 1.8em;
+    font-weight: 700;
+    text-align: center;
+}
+
+.modal-content p {
+    margin-bottom: 15px;
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+.modal-content ul {
+    list-style: disc;
+    margin-left: 25px;
+    padding-left: 0;
+    margin-bottom: 20px;
+}
+
+.modal-content ul li {
+    margin-bottom: 8px;
+    color: var(--text-color);
+    line-height: 1.5;
+}
+
+.close-button {
+    color: var(--dark-grey);
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 30px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: var(--text-color);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn-close-modal {
+    background-color: var(--blue);
+    color: var(--white);
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+    display: block;
+    margin: 20px auto 0;
+    max-width: 150px;
+}
+
+.btn-close-modal:hover {
+    background-color: var(--dark-blue);
+}
+
+/* Styling for Terms and Conditions section (removed as it's now in modal) */
+/*
+.terms-conditions {
+    margin-top: 30px;
+    margin-bottom: 25px;
+    padding: 20px;
+    background-color: var(--light-blue);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    font-size: 0.95em;
+    line-height: 1.6;
+}
+
+.terms-conditions h3 {
+    color: var(--blue);
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 1.4em;
+    font-weight: 700;
+}
+
+.terms-conditions ul {
+    list-style: disc;
+    margin-left: 20px;
+    padding-left: 0;
+}
+
+.terms-conditions ul li {
+    margin-bottom: 10px;
+}
+
+.terms-conditions p {
+    margin-bottom: 15px;
+    color: var(--text-color);
+}
+*/
+
+/* Styling for the checkbox group */
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    justify-content: center; /* Center the checkbox and label */
+}
+
+.checkbox-group input[type="checkbox"] {
+    margin-right: 10px;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: var(--blue); /* Style the checkbox itself */
+}
+
+.checkbox-group label {
+    font-size: 1em;
+    color: var(--text-color);
+    cursor: pointer;
+    margin-bottom: 0; /* Reset label margin */
+}
+
+.checkbox-group label a {
+    color: var(--blue);
+    text-decoration: underline;
+    font-weight: 600;
+}
+
+.checkbox-group label a:hover {
+    color: var(--dark-blue);
+}
+
+/* Styling for Terms and Conditions section */
+.terms-conditions {
+    margin-top: 30px;
+    margin-bottom: 25px;
+    padding: 20px;
+    background-color: var(--light-blue);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    font-size: 0.95em;
+    line-height: 1.6;
+}
+
+.terms-conditions h3 {
+    color: var(--blue);
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 1.4em;
+    font-weight: 700;
+}
+
+.terms-conditions ul {
+    list-style: disc;
+    margin-left: 20px;
+    padding-left: 0;
+}
+
+.terms-conditions ul li {
+    margin-bottom: 10px;
+}
+
+.terms-conditions p {
+    margin-bottom: 15px;
+    color: var(--text-color);
+}
+
+/* Styling for the checkbox group */
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    justify-content: center; /* Center the checkbox and label */
+}
+
+.checkbox-group input[type="checkbox"] {
+    margin-right: 10px;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: var(--blue); /* Style the checkbox itself */
+}
+
+.checkbox-group label {
+    font-size: 1em;
+    color: var(--text-color);
+    cursor: pointer;
+    margin-bottom: 0; /* Reset label margin */
+}
+
+.checkbox-group label a {
+    color: var(--blue);
+    text-decoration: underline;
+    font-weight: 600;
+}
+
+.checkbox-group label a:hover {
+    color: var(--dark-blue);
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--text-color);
+    font-size: 0.95em;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="password"],
+.form-group select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 1em;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="email"]:focus,
+.form-group input[type="password"]:focus,
+.form-group select:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(0, 64, 128, 0.25);
+    outline: none;
+}
+
+/* Form Row for multiple inputs on one line */
+.form-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.form-row .form-group {
+    flex: 1;
+    margin-bottom: 0; /* Reset margin for groups within a row */
+}
+
+.form-row-4 .form-group {
+    flex: 1 1 23%; /* Distribute 4 items evenly */
+}
+
+/* Password Toggle */
+.password-group {
+    position: relative;
+}
+
+.password-group input {
+    padding-right: 40px; /* Make space for the icon */
+}
+
+.toggle-password {
+    position: absolute;
+    right: 15px;
+    top: 65%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: var(--dark-grey);
+    font-size: 1.1em;
+}
+
+/* Profile Picture Upload */
+.pfp-preview {
+    margin-top: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 10px;
+    background-color: var(--grey);
+    display: inline-block; /* To center it */
+}
+
+.pfp-preview img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--blue);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Buttons */
+.btn-signup {
+    background-color: var(--blue);
+    color: var(--white);
+    padding: 15px 30px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    margin-top: 20px;
+    width: 100%;
+    max-width: 200px;
+}
+
+.btn-signup:hover {
+    background-color: var(--dark-blue);
+    transform: translateY(-2px);
+}
+
+/* Error and Success Messages */
+.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-size: 0.95em;
+    text-align: left;
+}
+
+.success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-size: 0.95em;
+    text-align: left;
+}
+
+/* Error message for individual fields */
+.error-message {
+    color: #dc3545; /* Danger red */
+    font-size: 0.85em;
+    margin-top: 5px;
+    display: block; /* Ensure it takes up space */
+    height: 1.2em; /* Reserve space to prevent layout shifts */
+    visibility: hidden; /* Hidden by default, but takes up space */
+}
+
+.error-message.show {
+    visibility: visible;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .header { /* Changed from .site-header to .header */
+        flex-direction: column;
+        text-align: center;
+        padding: 15px 20px;
+    }
+
+    .logo-container {
+        margin-bottom: 10px;
+    }
+
+    .u-name { /* Changed from .site-title to .u-name */
+        font-size: 1.5em;
+    }
+
+    .signup-container {
+        padding: 30px 20px;
+        margin: 20px;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .form-row .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-row-4 .form-group {
+        flex: none; /* Remove flex basis for smaller screens */
+    }
+
+    .toggle-password {
+        top: 60%;
+    }
+}
+
+@media (max-width: 480px) {
+    .u-name { /* Changed from .site-title to .u-name */
+        font-size: 1.3em;
+    }
+
+    .signup-container h2 {
+        font-size: 1.8em;
+    }
+
+    .signup-container p {
+        font-size: 0.95em;
+    }
+
+    .btn-signup {
+        padding: 12px 20px;
+        font-size: 1em;
+    }
+}

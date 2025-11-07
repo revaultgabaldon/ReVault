@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEUST-Gabaldon ReVault</title>
+    <link rel="stylesheet" href="comlist.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo-container">
+            <img src="neust_logo-1.png" class="logo">
+            <h1 class="site-title">ReVault</h1>
+        </div>
+
+        <div class="login-container">
+            <button class="login-button">
+                <i class="fas fa-user"></i> Log In
+            </button>
+            <div class="dropdown-login">
+                <form method="post" action="register.php">
+                    <input type="email" name="email" placeholder="Email" required>
+                    <input type="password" name="password" placeholder="Password" required>
+                    <button type="submit" name="signIn">Sign In</button>
+                </form>
+                <div class="login-links">
+                    <a href="http://localhost/ReVault/ReVault_sample/database/">New user? Click here to register.</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="revault.php">Home</a>
+        <a href="comlist.html">Communities & Collections</a>
+        <a href="#">Browse</a>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="revault.php">Home</a> &gt; <span>Community List</span>
+        </div>
+
+        <h1>List of Communities</h1>
+        <ul class="community-list">
+            <li><i class="fas fa-angle-right"></i> <a href="educ.php">Faculty of Education</a></li>
+            <li><i class="fas fa-angle-right"></i> <a href="bsit.php">Faculty of Information and Communication Studies</a></li>
+            <li><i class="fas fa-angle-right"></i> <a href="hrm.php">Faculty of Human Resources Management Studies</a></li>
+            <li><i class="fas fa-angle-right"></i> <a href="agri.php">Faculty of Agriculture Studies</a></li>
+        </ul>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 NEUST Gabaldon Repository. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const loginButton = document.querySelector(".login-button");
+            const loginDropdown = document.querySelector(".dropdown-login");
+
+            loginButton.addEventListener("click", function (event) {
+                event.stopPropagation();
+                loginDropdown.classList.toggle("show");
+            });
+
+            document.addEventListener("click", function (event) {
+                if (!event.target.closest(".login-container")) { 
+                    loginDropdown.classList.remove("show");
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

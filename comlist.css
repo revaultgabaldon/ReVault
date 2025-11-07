@@ -1,0 +1,266 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Body */
+body {
+    background-color: #f8f9fa;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header */
+.header {
+    background-color: #004080;
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1100;
+    height: 60px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-container img {
+    width: 50px;
+    height: 45px;
+    object-fit: contain;
+}
+
+.header h1 {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* Login Button */
+.login-container {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.login-button {
+    background-color: transparent;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 10px 15px;
+    transition: 0.3s ease-in-out;
+}
+
+.login-button:hover {
+    color: #cce0ff;
+}
+
+/* Dropdown Login */
+.dropdown-login {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 50px;
+    background: white;
+    width: 280px;
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    z-index: 1200;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.3s ease-in-out;
+}
+
+.dropdown-login.show {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.dropdown-login form input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.dropdown-login form input:focus {
+    border-color: #004080;
+    box-shadow: 0px 0px 6px rgba(0, 64, 128, 0.4);
+}
+
+.dropdown-login form button {
+    width: 100%;
+    padding: 12px;
+    background-color: #004080;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.dropdown-login form button:hover {
+    background-color: #003366;
+    transform: scale(1.05);
+}
+
+/* Navbar */
+.navbar {
+    background-color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    position: fixed;
+    top: 60px;
+    width: 100%;
+    z-index: 999;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    border-bottom: 2px solid #004080;
+    padding: 10px 0;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #004080;
+    font-weight: bold;
+    padding: 12px 18px;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    background-color: #004080;
+    color: white;
+    border-radius: 5px;
+}
+
+/* Breadcrumbs */
+/* Breadcrumbs */
+.breadcrumb {
+    position: absolute; /* Keep it above other content */
+    top: 80px; /* Adjust this value to move it upwards */
+    left: 20px; /* Keep it aligned to the left */
+    font-size: 14px;
+    color: #666;
+    background: white; /* Optional: Make sure it doesn't overlap */
+    padding: 5px 10px;
+    border-radius: 5px;
+    z-index: 1000; /* Ensure it's on top */
+}
+
+
+
+.breadcrumb a {
+    text-decoration: none;
+    color: #004080;
+}
+
+.breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+
+/* Main Content */
+.container {
+    display: flex;
+    flex-direction: column; /* Stack elements vertically */
+    align-items: flex-start; /* Align all items to the left */
+    padding: 20px;
+    margin-top: 150px; /* Ensure it doesn't overlap with navbar */
+    width: 100%;
+    max-width: 1200px;
+    margin-left: 20px; /* Move to the left */
+    margin-right: auto;
+    flex-grow: 1;
+}
+
+/* Move Content to Bottom */
+.content-area {
+    width: 100%;
+    text-align: left;
+    position: absolute;
+    bottom: 20px; /* Moves content towards the bottom */
+    left: 20px; /* Aligns it to the left */
+}
+
+
+.community-list-container {
+    position: relative; /* Change from fixed to relative */
+    bottom: unset;
+    left: 0;
+    margin-top: 20px;
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px; /* Adjust max width for proper alignment */
+    z-index: 1000;
+}
+
+
+/* Title */
+.community-list-container h2 {
+    font-size: 18px;
+    color: #004080;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+/* List */
+.community-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.community-list li {
+    margin: 12px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Adjust spacing between icon and text */
+}
+
+.community-list i {
+    color: #004080;
+    font-size: 14px;
+}
+
+.community-list a {
+    text-decoration: none;
+    color: #004080;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.community-list a:hover {
+    text-decoration: underline;
+    color: #003366;
+}
+
+/* Footer */
+.footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: auto;
+    width: 100%;
+}
